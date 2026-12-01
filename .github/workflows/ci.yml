@@ -17,13 +17,13 @@ jobs:
             POSTGRES_DB: sfai_test,
           }
         ports: ["5432:5432"]
-        options: --health-cmd "pg_isready -U sfai" --health-interval 5s --health-retries 10
+        options: --health-cmd "pg_isready -U admin" --health-interval 5s --health-retries 10
       redis:
         image: redis:7-alpine
         ports: ["6379:6379"]
     defaults: { run: { working-directory: services/api } }
     env:
-      DATABASE_URL: postgresql+psycopg://sfai:sfai@localhost:5432/sfai_test
+      DATABASE_URL: postgresql+psycopg://admin:admin123@postgres:5432/admin
       REDIS_URL: redis://localhost:6379/15
     steps:
       - uses: actions/checkout@v4
@@ -102,5 +102,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build images (push to your registry when cloud deployment begins)
         run: |
-          docker build -f infra/docker/api.Dockerfile -t sfai-api:${{ github.sha }} services/api
-          docker build -f infra/docker/web.Dockerfile -t sfai-web:${{ github.sha }} apps/web
+          docker build -f infra/docker/api.Dockerfile -t admin-api:${{ github.sha }} services/api
+          docker build -f infra/docker/web.Dockerfile -t admin-web:${{ github.sha }} apps/web
