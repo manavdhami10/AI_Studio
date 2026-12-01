@@ -9,7 +9,6 @@ import time
 
 from app.integrations.ai.base import AIProvider, AIRequest, AIResponse
 
-
 _TIME = [
     (r"\bthis year\b|\bytd\b|\byear to date\b", "THIS_YEAR"),
     (r"\blast year\b", "LAST_YEAR"),
